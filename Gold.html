@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><title>Gold</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d30;--muted:#9aa8bd;--gold:#e7bd62;--line:#26334b;--green:#57d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#29364f 0,transparent 35%),var(--bg);color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:22px 16px 40px}.head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 20px}.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:.5px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#f6d88c,#b47b25);display:grid;place-items:center;color:#241a08;font-size:24px}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}.hero{background:linear-gradient(135deg,#26354d,#172235);border:1px solid #3b4b63;border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 16px 40px #0004}.eyebrow{font-size:13px;color:#c3cede}.price{font-size:clamp(34px,10vw,48px);font-weight:850;letter-spacing:-1px;margin:12px 0 4px;color:var(--gold);direction:ltr;text-align:right}.unit{font-size:12px;color:#aab8ca}.formula{font-size:12px;color:#b9c5d5;margin-top:16px;padding-top:13px;border-top:1px solid #ffffff20;direction:ltr;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.item{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:100px}.label{font-size:13px;color:var(--muted);margin-bottom:13px}.value{font-size:20px;font-weight:750;direction:ltr;text-align:right;white-space:nowrap}.unit2{font-size:11px;color:var(--muted);margin-top:5px}.wide{grid-column:1/-1}.status{display:flex;justify-content:space-between;align-items:center;margin:17px 2px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e5a84c;margin-left:6px}.dot.ok{background:var(--green)}button{width:100%;border:1px solid #465875;background:#202d43;color:#fff;padding:13px;border-radius:14px;font-size:14px;font-weight:700;margin-top:8px}button:active{transform:scale(.99)}.note{font-size:11px;color:#8f9db1;line-height:1.9;margin-top:18px}.error{color:#ffb4a9}.setup{margin-top:15px;background:#121b2c;border:1px solid var(--line);padding:14px;border-radius:15px}.setup summary{font-size:13px;color:#cbd5e1;cursor:pointer}.setup input{width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0b1220;color:#fff;direction:ltr}
+</style>
+</head>
+<body><main>
+<header class="head"><div class="brand"><div class="logo">₿</div><span>Gold</span></div><div class="pill" id="badge">آماده‌سازی</div></header>
+<section class="hero"><div class="eyebrow">قیمت واقعی · هر گرم طلای ۱۸ عیار</div><div class="price" id="real">—</div><div class="unit">تومان</div><div class="formula">XAU × USD × 0.75 ÷ 31.1035</div></section>
+<section class="grid">
+<div class="item"><div class="label">نرخ دلار</div><div class="value" id="usd">—</div><div class="unit2">تومان</div></div>
+<div class="item"><div class="label">نرخ تتر</div><div class="value" id="usdt">—</div><div class="unit2">تومان</div></div>
+<div class="item"><div class="label">طلای ۱۸ عیار</div><div class="value" id="gold18">—</div><div class="unit2">تومان / گرم</div></div>
+<div class="item"><div class="label">مثقال داخلی</div><div class="value" id="mesghal">—</div><div class="unit2">تومان</div></div>
+<div class="item wide"><div class="label">اونس جهانی</div><div class="value" id="ounce">—</div><div class="unit2">دلار / اونس تروا</div></div>
+</section>
+<div class="status"><span><i class="dot" id="dot"></i><span id="state">در انتظار اتصال به منبع داده</span></span><span id="updated">—</span></div>
+<button id="refresh">به‌روزرسانی اکنون</button>
+<details class="setup"><summary>تنظیم اتصال داده (برای نسخه میزبانی‌شده)</summary><p class="note">برای عبور مطمئن از محدودیت CORS، آدرس یک واسط امن که JSON قیمت‌ها را برمی‌گرداند وارد کنید. ساختار JSON مورد انتظار: usd_toman, usdt_toman, gold18_toman, mesghal_toman, ounce_usd.</p><input id="api" placeholder="https://your-domain.example/api/prices"><button id="save">ذخیره آدرس</button></details>
+<p class="note">این نسخه رابط اولیه Gold است. دریافت مستقیم از TGJU ممکن است به‌دلیل CORS، محدودیت دسترسی یا تغییرات سایت در مرورگر مسدود شود. تا وقتی داده معتبر دریافت نشود، برنامه عمداً قیمت واقعی را خالی می‌گذارد و عدد ساختگی نمایش نمی‌دهد. داده‌های TGJU ممکن است با تأخیر منتشر شوند.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:2});
+let api=localStorage.getItem('gold_api')||'';
+$('api').value=api;
+function render(d){
+ const fields={usd:'usd_toman',usdt:'usdt_toman',gold18:'gold18_toman',mesghal:'mesghal_toman',ounce:'ounce_usd'};
+ for(const [id,k] of Object.entries(fields)) $(id).textContent=d[k]!=null?fmt(d[k]):'—';
+ const val=Number(d.ounce_usd)*Number(d.usd_toman)*.75/31.1035;
+ $('real').textContent=Number.isFinite(val)&&val>0?fmt(val):'—';
+ $('updated').textContent='دریافت: '+new Date().toLocaleTimeString('fa-IR');
+ $('state').textContent='اطلاعات دریافت شد';$('dot').classList.add('ok');$('badge').textContent='متصل';
+}
+async function refresh(){
+ $('state').textContent='در حال دریافت اطلاعات…';$('dot').classList.remove('ok');$('badge').textContent='اتصال…';
+ try{
+  if(!api) throw new Error('آدرس واسط داده هنوز تنظیم نشده است.');
+  const r=await fetch(api,{cache:'no-store'});if(!r.ok)throw new Error('پاسخ سرور '+r.status);
+  const d=await r.json();
+  for(const k of ['usd_toman','usdt_toman','gold18_toman','mesghal_toman','ounce_usd']) if(!Number.isFinite(Number(d[k]))) throw new Error('فیلد نامعتبر یا ناقص: '+k);
+  render(d);
+ }catch(e){$('state').textContent=e.message;$('state').classList.add('error');$('badge').textContent='قطع';$('updated').textContent='بدون داده معتبر';}
+}
+$('refresh').onclick=refresh;
+$('save').onclick=()=>{api=$('api').value.trim();localStorage.setItem('gold_api',api);refresh()};
+setInterval(refresh,15000);
+refresh();
+</script></body></html>
